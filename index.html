@@ -526,6 +526,38 @@
         .vps-grid b { display: block; color: #f5c451; margin-bottom: 8px; }
         @media (min-width: 901px) { .plan-card.featured { scale: 1.04; } }
         @media (max-width: 900px) { .vps-grid { grid-template-columns: 1fr; } .candles { height: 70px; } }
+    
+        .menu-btn { display: none; }
+        @media (max-width: 900px) {
+            header { position: fixed; flex-direction: row; justify-content: space-between; height: 60px; padding: 0 16px; gap: 10px; background: rgba(3,7,18,.96); }
+            .nav-brand { gap: 10px; }
+            .nav-brand img { width: 36px; height: 36px; }
+            .nav-brand span { font-size: 17px; }
+            .menu-btn { display: block; width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(245,196,81,.4); background: transparent; color: #f5c451; font-size: 20px; }
+            .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; gap: 0; background: #0b1120; border-bottom: 1px solid #f5c451; }
+            .nav-links.open { display: flex; }
+            .nav-links a { display: block; padding: 14px 20px; font-size: 15px; }
+            .hero-section { min-height: 0; padding: 84px 16px 24px; }
+            section, #checkout-box { scroll-margin-top: 72px; }
+            .live-badge { font-size: 11px; padding: 6px 12px; margin-bottom: 16px; }
+            .hero-title { font-size: clamp(26px, 7.5vw, 40px); line-height: 1.25; margin-bottom: 12px; }
+            .hero-sub { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+            .hero-btn-group { flex-direction: column; gap: 10px; margin-bottom: 18px; }
+            .btn-primary, .btn-secondary { padding: 13px 20px; font-size: 15px; }
+            .candles { height: 48px; margin-bottom: 16px; }
+            .hero-stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .stat-card { padding: 12px 6px; border-radius: 12px; }
+            .stat-val { font-size: 15px; }
+            .stat-lbl { font-size: 11px; line-height: 1.35; }
+            .content-container { padding: 16px 14px; }
+            #plans { padding-top: 8px !important; }
+            .section-title { font-size: 24px; margin-bottom: 26px; }
+            .plan-card { padding: 26px 20px; }
+            .price-tag { font-size: 38px; }
+            .seo h2 { font-size: 21px; }
+            .seo p, .seo li { font-size: 14px; }
+            .glass-card { padding: 22px 16px; margin-bottom: 24px; border-radius: 18px; }
+        }
     </style>
 </head>
 <body>
@@ -543,7 +575,8 @@
             <img src="logo.jpg" alt="Chottu Chart logo" width="48" height="48" onerror="this.onerror=null;this.src='logo.jpeg'">
             <span>CHOTTU CHART</span>
         </a>
-        <ul class="nav-links">
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
+        <ul class="nav-links" id="menu">
             <li><a href="#home">Home</a></li>
             <li><a href="#plans">Subscription Plans</a></li>
             <li><a href="#vps">VPS</a></li>
@@ -785,6 +818,16 @@
         }
 
         calculateIbEarnings();
+
+        const menuBtn = document.querySelector('.menu-btn');
+        const menu = document.getElementById('menu');
+        function setMenu(open) {
+            menu.classList.toggle('open', open);
+            menuBtn.setAttribute('aria-expanded', open);
+            menuBtn.textContent = open ? '✕' : '☰';
+        }
+        menuBtn.onclick = () => setMenu(!menu.classList.contains('open'));
+        menu.onclick = e => { if (e.target.tagName === 'A') setMenu(false); };
     </script>
 </body>
 </html>
