@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold &amp; Forex MT5 Expert Advisor (EA) India | Chottu Chart</title>
+    <meta name="description" content="MT5 Expert Advisors for Gold (XAUUSD), BTCUSD and EURUSD. Plans from ₹999 per month, 6 months ₹4,999, 12 months ₹9,999. Setup video included.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#030712">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Chottu Chart">
+    <meta property="og:title" content="Gold &amp; Forex MT5 Expert Advisor (EA) India | Chottu Chart">
+    <meta property="og:description" content="MT5 Expert Advisors for Gold (XAUUSD), BTCUSD and EURUSD. Plans from ₹999 per month, 6 months ₹4,999, 12 months ₹9,999. Setup video included.">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="logo.jpg">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Chottu Chart", "email": "chottuchart@gmail.com"}, {"@type": "Product", "name": "Chottu Chart MT5 Expert Advisor", "description": "MT5 Expert Advisors for Gold (XAUUSD), BTCUSD and EURUSD. Plans from ₹999 per month, 6 months ₹4,999, 12 months ₹9,999. Setup video included.", "brand": {"@type": "Brand", "name": "Chottu Chart"}, "offers": [{"@type": "Offer", "name": "1 Month", "price": 999, "priceCurrency": "INR"}, {"@type": "Offer", "name": "6 Months", "price": 4999, "priceCurrency": "INR"}, {"@type": "Offer", "name": "12 Months", "price": 9999, "priceCurrency": "INR"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an MT5 Expert Advisor?", "acceptedAnswer": {"@type": "Answer", "text": "An Expert Advisor (EA) is a program that runs inside MetaTrader 5 and places trades automatically based on its programmed rules."}}, {"@type": "Question", "name": "What is the price of the Chottu Chart EA?", "acceptedAnswer": {"@type": "Answer", "text": "1 month is ₹999, 6 months is ₹4,999 and 12 months is ₹9,999."}}, {"@type": "Question", "name": "Which pairs does the EA trade?", "acceptedAnswer": {"@type": "Answer", "text": "The primary pairs are XAUUSD (Gold), BTCUSD and EURUSD."}}, {"@type": "Question", "name": "How do I get the EA after payment?", "acceptedAnswer": {"@type": "Answer", "text": "Email your payment screenshot to chottuchart@gmail.com. The .ex5 file and setup video guide are delivered within 30 minutes."}}, {"@type": "Question", "name": "Is profit guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Forex and crypto trading carry a risk of loss, and past or expected win rates do not guarantee results."}}]}]}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #030712;
+            color: #f8fafc;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Fullscreen Video Background */
+        #bg-video {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2;
+            transform: translate(-50%, -50%);
+            filter: brightness(0.5) contrast(1.2) saturate(1.2);
+            object-fit: cover;
+        }
+
+        /* Dark Glowing Gradient Overlay */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(245, 196, 81, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+                linear-gradient(180deg, rgba(3, 7, 18, 0.6) 0%, rgba(3, 7, 18, 0.92) 100%);
+            z-index: -1;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .nav-brand img {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            border: 2px solid #f5c451;
+            box-shadow: 0 0 15px rgba(245, 196, 81, 0.5);
+            object-fit: cover;
+        }
+
+        .nav-brand span {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #f5c451, #ffe3a1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #f5c451;
+            text-shadow: 0 0 10px rgba(245, 196, 81, 0.5);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px 20px;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #ef4444;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .pulse-dot {
+            width: 8px; height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ef4444;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .hero-title {
+            font-size: 68px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff 0%, #f5c451 50%, #ffe3a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.15;
+            max-width: 1000px;
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        .hero-btn-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #f5c451, #e0a526);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(224, 165, 38, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(224, 165, 38, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #f5c451;
+        }
+
+        .hero-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 32px;
+            font-weight: 800;
+            color: #f5c451;
+            margin-bottom: 5px;
+        }
+
+        .stat-lbl {
+            font-size: 14px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            padding: 45px;
+            margin-bottom: 50px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #f5c451, #ffe3a1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+        }
+
+        /* Plans Pricing Cards Grid */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        @media (max-width: 900px) {
+            .plans-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 42px; }
+            .hero-stats-grid { grid-template-columns: 1fr; }
+            .ib-grid { grid-template-columns: 1fr !important; }
+            .contact-compact { flex-direction: column; text-align: center !important; }
+            .contact-right { text-align: center !important; }
+            .nav-links { display: none; }
+        }
+
+        .plan-card {
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .plan-card:hover {
+            border-color: #f5c451;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(245, 196, 81, 0.2);
+        }
+
+        .plan-head {
+            font-size: 28px;
+            font-weight: 800;
+            color: #f5c451;
+            margin-bottom: 5px;
+        }
+
+        .plan-sub {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .price-tag {
+            font-size: 52px;
+            font-weight: 800;
+            color: #10b981;
+            margin-bottom: 2px;
+        }
+
+        .inr-price {
+            color: #c084fc;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .life-badge {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .feat-box {
+            text-align: left;
+            font-size: 15px;
+            line-height: 2.2;
+            color: #f1f5f9;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 22px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-buy {
+            width: 100%;
+            background: linear-gradient(90deg, #f5c451, #e0a526);
+            color: white;
+            font-weight: 800;
+            font-size: 17px;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(224, 165, 38, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(224, 165, 38, 0.7);
+        }
+
+        /* IB Commission Section Styling */
+        .ib-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .ib-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: left;
+        }
+
+        .comm-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .comm-table th, .comm-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: left;
+        }
+
+        .comm-table th {
+            color: #f5c451;
+            font-weight: 700;
+        }
+
+        .calc-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 15px;
+            margin-top: 8px;
+            margin-bottom: 18px;
+            outline: none;
+        }
+
+        /* Compact Contact Card */
+        .contact-compact {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(245, 196, 81, 0.3);
+            border-radius: 20px;
+            padding: 25px 35px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Dynamic Modal */
+        #checkout-box {
+            display: none;
+            margin-top: 40px;
+            border: 2px solid #10b981;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-radius: 20px;
+        }
+    
+        section, #checkout-box { scroll-margin-top: 100px; }
+        a { color: #f5c451; }
+        .btn-primary, .btn-buy { color: #1a1204; }
+        .btn-secondary { color: #fff; }
+        .section-title { line-height: 1.25; }
+        .plans-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+        .plan-card { position: relative; padding: 36px 28px; background: rgba(15,23,42,.9); }
+        .plan-card.featured { border: 2px solid #f5c451; box-shadow: 0 0 45px rgba(245,196,81,.25); }
+        .best { position: absolute; top: -14px; left: 28px; background: #f5c451; color: #1a1204; padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; }
+        .price-tag { color: #fff; font-size: 48px; margin: 10px 0 4px; }
+        .per { color: #94a3b8; font-size: 14px; line-height: 1.7; }
+        .feats { list-style: none; margin: 24px 0 28px; flex: 1; }
+        .feats li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 14px; }
+        .feats li::before { content: "✓"; color: #10b981; margin-right: 10px; font-weight: 800; }
+        .engines { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+        .engines div { padding: 20px; border-left: 3px solid #f5c451; background: rgba(15,23,42,.85); line-height: 1.7; font-size: 14px; }
+        .share { color: #10b981; font-weight: 700; }
+        .calc-out { font-size: 30px; font-weight: 800; color: #f5c451; }
+        .contact-compact h3 { color: #f5c451; }
+        button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        @media (max-width: 900px) {
+            .plans-grid, .engines { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 10px; padding: 12px; }
+            .nav-links { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+            .nav-links a { font-size: 13px; }
+            .hero-section { padding-top: 160px; }
+            section, #checkout-box { scroll-margin-top: 140px; }
+            .hero-btn-group { flex-direction: column; }
+            .glass-card { padding: 24px 16px; }
+            .ib-card { padding: 18px; overflow-x: auto; }
+        }
+    
+        .seo h2 { font-size: 28px; line-height: 1.3; margin-bottom: 16px; color: #f5c451; }
+        .seo h3 { margin: 20px 0 8px; }
+        .seo p, .seo li { line-height: 1.7; color: #cbd5e1; }
+        .seo ol { padding-left: 20px; margin-bottom: 14px; }
+        .seo details { border-bottom: 1px solid rgba(255,255,255,.1); padding: 14px 0; }
+        .seo summary { cursor: pointer; font-weight: 700; }
+        .footer-wrap { padding-top: 0; }
+        .hero-title { font-size: clamp(30px, 7vw, 64px); }
+        .section-title { font-size: clamp(26px, 5vw, 42px); }
+        #checkout-box img { max-width: 100%; }
+        a[href^="mailto"] { overflow-wrap: anywhere; }
+        @media (max-width: 600px) {
+            header { position: absolute; }
+            section, #checkout-box { scroll-margin-top: 12px; }
+            .hero-sub { font-size: 16px; }
+            .hero-btn-group { width: 100%; gap: 12px; }
+            .content-container { padding: 30px 14px; }
+            .calc-input { font-size: 16px; }
+            .comm-table { font-size: 12px; }
+            .comm-table th, .comm-table td { padding: 8px 4px; }
+            .contact-compact { padding: 20px 14px; }
+            .contact-compact .btn-primary { padding: 14px 16px; font-size: 15px; }
+            #bg-video { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) { .pulse-dot { animation: none; } * { scroll-behavior: auto; } }
+    
+        h1, h2, h3, .price-tag, .plan-head, .stat-val { font-family: 'Sora', 'Plus Jakarta Sans', sans-serif; }
+        .bg-overlay { background: radial-gradient(ellipse at 50% 0, rgba(245,196,81,.22), transparent 55%), linear-gradient(rgba(3,7,18,.75), #030712); }
+        .candles { width: 100%; max-width: 900px; height: 100px; flex-shrink: 0; margin-bottom: 28px; opacity: .75; }
+        .stat-card { border-top: 3px solid #f5c451; }
+        .glass-card { border-color: rgba(245,196,81,.22); }
+        .plan-card { background: linear-gradient(165deg, rgba(245,196,81,.10), rgba(15,23,42,.95) 45%); }
+        .plan-card.featured { background: linear-gradient(165deg, rgba(245,196,81,.28), rgba(15,23,42,.96) 55%); }
+        .btn-primary, .btn-buy { border-radius: 40px; }
+        .btn-secondary { border-radius: 40px; }
+        .vps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0; }
+        .vps-grid div { padding: 20px; border-radius: 16px; background: rgba(245,196,81,.08); border: 1px solid rgba(245,196,81,.25); }
+        .vps-grid b { display: block; color: #f5c451; margin-bottom: 8px; }
+        @media (min-width: 901px) { .plan-card.featured { scale: 1.04; } }
+        @media (max-width: 900px) { .vps-grid { grid-template-columns: 1fr; } .candles { height: 70px; } }
+    </style>
+</head>
+<body>
+
+    <!-- Fullscreen Video Background -->
+    <video autoplay loop muted playsinline preload="metadata" id="bg-video" aria-hidden="true">
+        <source src="video_1.mp4" type="video/mp4" media="(min-width: 901px)">
+        <source src="video.mp4" type="video/mp4" media="(min-width: 901px)">
+    </video>
+    <div class="bg-overlay"></div>
+
+    <!-- Navigation Header -->
+    <header>
+        <a href="#home" class="nav-brand">
+            <img src="logo.jpg" alt="Chottu Chart logo" width="48" height="48" onerror="this.onerror=null;this.src='logo.jpeg'">
+            <span>CHOTTU CHART</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#plans">Subscription Plans</a></li>
+            <li><a href="#vps">VPS</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#ib">IB Commission</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+        <div class="live-badge">
+            <div class="pulse-dot"></div>
+            DAILY LIVE TRADING ON YOUTUBE
+        </div>
+        <h1 class="hero-title">MT5 Expert Advisor for Gold, Forex &amp; Crypto Trading</h1>
+        <p class="hero-sub">
+            Institutional-grade <b>MetaTrader 5 (MT5)</b> trading algorithms engineered specifically for <b>Gold (XAUUSD)</b>, <b>BTCUSD</b>, and <b>EURUSD</b> with dynamic risk management.
+        </p>
+        <div class="hero-btn-group">
+            <a href="#plans" class="btn-primary">View MT5 EA Plans</a>
+            <a href="#ib" class="btn-secondary">Join IB Partner Program</a>
+        </div>
+
+        <svg class="candles" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M14 78V102" stroke="#10b981"/><rect x="8" y="88" width="12" height="4" rx="2" fill="#10b981"/><path d="M39 65V98" stroke="#10b981"/><rect x="33" y="75" width="12" height="13" rx="2" fill="#10b981"/><path d="M64 65V89" stroke="#ef4444"/><rect x="58" y="75" width="12" height="4" rx="2" fill="#ef4444"/><path d="M89 49V88" stroke="#10b981"/><rect x="83" y="59" width="12" height="19" rx="2" fill="#10b981"/><path d="M114 31V69" stroke="#10b981"/><rect x="108" y="41" width="12" height="18" rx="2" fill="#10b981"/><path d="M139 31V63" stroke="#ef4444"/><rect x="133" y="41" width="12" height="12" rx="2" fill="#ef4444"/><path d="M164 27V63" stroke="#10b981"/><rect x="158" y="37" width="12" height="16" rx="2" fill="#10b981"/><path d="M189 27V51" stroke="#ef4444"/><rect x="183" y="37" width="12" height="4" rx="2" fill="#ef4444"/><path d="M214 28V63" stroke="#ef4444"/><rect x="208" y="38" width="12" height="15" rx="2" fill="#ef4444"/><path d="M239 24V63" stroke="#10b981"/><rect x="233" y="34" width="12" height="19" rx="2" fill="#10b981"/><path d="M264 24V54" stroke="#ef4444"/><rect x="258" y="34" width="12" height="10" rx="2" fill="#ef4444"/><path d="M289 25V54" stroke="#10b981"/><rect x="283" y="35" width="12" height="9" rx="2" fill="#10b981"/><path d="M314 10V45" stroke="#10b981"/><rect x="308" y="20" width="12" height="15" rx="2" fill="#10b981"/><path d="M339 10V34" stroke="#ef4444"/><rect x="333" y="20" width="12" height="4" rx="2" fill="#ef4444"/><path d="M364 10V35" stroke="#ef4444"/><rect x="358" y="20" width="12" height="5" rx="2" fill="#ef4444"/><path d="M389 15V39" stroke="#ef4444"/><rect x="383" y="25" width="12" height="4" rx="2" fill="#ef4444"/><path d="M414 10V39" stroke="#10b981"/><rect x="408" y="20" width="12" height="9" rx="2" fill="#10b981"/><path d="M439 10V34" stroke="#ef4444"/><rect x="433" y="20" width="12" height="4" rx="2" fill="#ef4444"/><path d="M464 10V34" stroke="#ef4444"/><rect x="458" y="20" width="12" height="4" rx="2" fill="#ef4444"/><path d="M489 10V43" stroke="#ef4444"/><rect x="483" y="20" width="12" height="13" rx="2" fill="#ef4444"/><path d="M514 23V48" stroke="#ef4444"/><rect x="508" y="33" width="12" height="5" rx="2" fill="#ef4444"/><path d="M539 10V48" stroke="#10b981"/><rect x="533" y="20" width="12" height="18" rx="2" fill="#10b981"/><path d="M564 10V44" stroke="#ef4444"/><rect x="558" y="20" width="12" height="14" rx="2" fill="#ef4444"/><path d="M589 10V44" stroke="#10b981"/><rect x="583" y="20" width="12" height="14" rx="2" fill="#10b981"/><path d="M614 10V34" stroke="#ef4444"/><rect x="608" y="20" width="12" height="4" rx="2" fill="#ef4444"/><path d="M639 10V45" stroke="#ef4444"/><rect x="633" y="20" width="12" height="15" rx="2" fill="#ef4444"/><path d="M664 10V45" stroke="#10b981"/><rect x="658" y="20" width="12" height="15" rx="2" fill="#10b981"/><path d="M689 10V44" stroke="#ef4444"/><rect x="683" y="20" width="12" height="14" rx="2" fill="#ef4444"/><path d="M714 24V59" stroke="#ef4444"/><rect x="708" y="34" width="12" height="15" rx="2" fill="#ef4444"/><path d="M739 39V63" stroke="#ef4444"/><rect x="733" y="49" width="12" height="4" rx="2" fill="#ef4444"/><path d="M764 23V62" stroke="#10b981"/><rect x="758" y="33" width="12" height="19" rx="2" fill="#10b981"/><path d="M789 15V43" stroke="#10b981"/><rect x="783" y="25" width="12" height="8" rx="2" fill="#10b981"/><path d="M814 10V35" stroke="#10b981"/><rect x="808" y="20" width="12" height="5" rx="2" fill="#10b981"/><path d="M839 10V43" stroke="#ef4444"/><rect x="833" y="20" width="12" height="13" rx="2" fill="#ef4444"/><path d="M864 10V43" stroke="#10b981"/><rect x="858" y="20" width="12" height="13" rx="2" fill="#10b981"/><path d="M889 10V34" stroke="#ef4444"/><rect x="883" y="20" width="12" height="4" rx="2" fill="#ef4444"/><path d="M914 10V34" stroke="#ef4444"/><rect x="908" y="20" width="12" height="4" rx="2" fill="#ef4444"/><path d="M939 10V34" stroke="#10b981"/><rect x="933" y="20" width="12" height="4" rx="2" fill="#10b981"/><path d="M964 10V42" stroke="#ef4444"/><rect x="958" y="20" width="12" height="12" rx="2" fill="#ef4444"/><path d="M989 10V42" stroke="#10b981"/><rect x="983" y="20" width="12" height="12" rx="2" fill="#10b981"/></svg>
+
+        <div class="hero-stats-grid">
+            <div class="stat-card">
+                <div class="stat-val">100%</div>
+                <div class="stat-lbl">Automated MT5 Execution</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val">65% - 70%+</div>
+                <div class="stat-lbl">Target Win Expectancy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val">30 Mins</div>
+                <div class="stat-lbl">Guaranteed EA Delivery</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENT WRAPPER -->
+    <main>
+    <div class="content-container">
+
+        <section id="plans" style="padding-top:40px;">
+            <h2 class="section-title">MT5 EA price plans in India</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    
+                    <div class="plan-head">1 Month</div>
+                    <div class="price-tag">₹999</div>
+                    <div class="per">≈ ₹999 / month<br>Try it first</div>
+                    <ul class="feats">
+                        <li>MetaTrader 5 (MT5) Expert Advisor</li>
+                        <li>XAUUSD, BTCUSD, EURUSD</li>
+                        <li>Setup video guide</li>
+                        <li>Delivery within 30 minutes</li>
+                    </ul>
+                    <button class="btn-buy" onclick="openCheckout('1 Month', 999)">Get 1 Month plan</button>
+                </div>
+                <div class="plan-card">
+                    
+                    <div class="plan-head">6 Months</div>
+                    <div class="price-tag">₹4,999</div>
+                    <div class="per">≈ ₹833 / month<br>Save ₹995 vs monthly</div>
+                    <ul class="feats">
+                        <li>MetaTrader 5 (MT5) Expert Advisor</li>
+                        <li>XAUUSD, BTCUSD, EURUSD</li>
+                        <li>Setup video guide</li>
+                        <li>Delivery within 30 minutes</li>
+                    </ul>
+                    <button class="btn-buy" onclick="openCheckout('6 Months', 4999)">Get 6 Months plan</button>
+                </div>
+                <div class="plan-card featured">
+                    <span class="best">Best value</span>
+                    <div class="plan-head">12 Months</div>
+                    <div class="price-tag">₹9,999</div>
+                    <div class="per">≈ ₹833 / month<br>Save ₹1,989 vs monthly</div>
+                    <ul class="feats">
+                        <li>MetaTrader 5 (MT5) Expert Advisor</li>
+                        <li>XAUUSD, BTCUSD, EURUSD</li>
+                        <li>Setup video guide</li>
+                        <li>Delivery within 30 minutes</li>
+                    </ul>
+                    <button class="btn-buy" onclick="openCheckout('12 Months', 9999)">Get 12 Months plan</button>
+                </div>
+            </div>
+            <div class="engines">
+                <div><b>Standard AI EA</b><br>4H swing trading, 1:1 risk reward, ~65% win rate expectancy</div>
+                <div><b>Pro AI EA</b><br>2H precision scalper, AI volatility matrix, ~70% win rate expectancy</div>
+            </div>
+        </section>
+
+        <!-- Dynamic Checkout Box -->
+        <div id="checkout-box" class="glass-card">
+            <h3 id="plan-selected-title" style="color: #10b981; font-size: 28px; margin-bottom: 25px; text-align: center;">💳 Instant Checkout</h3>
+            <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 30px;">
+                <div style="text-align: center;">
+                    <img src="qr.jpg" style="width: 240px; border-radius: 16px; border: 2px solid #10b981; box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);" alt="UPI QR code to pay for Chottu Chart MT5 EA" loading="lazy" onerror="this.onerror=null;this.src='qr.jpeg'">
+                    <p style="color: #cbd5e1; font-size: 13px; margin-top: 10px;">Scan with GPay / PhonePe / Paytm</p>
+                </div>
+                <div style="text-align: left; max-width: 500px; background: rgba(15, 23, 42, 0.85); padding: 25px; border-radius: 18px; font-size: 15px; line-height: 1.9; border: 1px solid rgba(255,255,255,0.1);">
+                    <b style="color: #f5c451; font-size: 17px;">Instant Onboarding Steps:</b><br>
+                    1. Scan QR code and complete INR payment.<br>
+                    2. Take a clear screenshot of the transaction.<br>
+                    3. Email the screenshot to <a href="mailto:chottuchart@gmail.com">chottuchart@gmail.com</a><br>
+                    4. Your MT5 EA `.ex5` file & setup video guide will be delivered within <b>30 minutes</b>.
+                </div>
+            </div>
+        </div>
+
+        <section id="about" class="glass-card seo">
+            <h2>Automated Gold (XAUUSD) trading robot for MetaTrader 5</h2>
+            <p>Chottu Chart builds MT5 Expert Advisors, also called forex trading robots or EAs, for traders who want rule-based automated trading in Gold, Bitcoin (BTCUSD) and EURUSD.</p>
+            <h3>How to get started</h3>
+            <ol>
+                <li>Choose a 1, 6 or 12 month plan.</li>
+                <li>Pay by UPI and email your payment screenshot.</li>
+                <li>Install the EA in MetaTrader 5 using the setup video guide.</li>
+            </ol>
+            <p>Test the EA on a demo account before using real money.</p>
+        </section>
+
+        <section id="vps" class="glass-card seo">
+            <h2>Run your MT5 EA on a VPS for uninterrupted trading</h2>
+            <p>A VPS (Virtual Private Server) is an online computer that stays on day and night, so your EA keeps running when your PC is off.</p>
+            <div class="vps-grid">
+                <div><b>Runs 24/7</b><p>Power cuts and internet drops at home do not stop the EA.</p></div>
+                <div><b>Faster execution</b><p>A VPS close to your broker's server cuts delay and can reduce slippage.</p></div>
+                <div><b>No missed signals</b><p>MT5 stays connected while you sleep or work.</p></div>
+            </div>
+            <p>A VPS improves reliability and execution. It does not change the strategy or guarantee profit. VPS charges are separate from the EA plan.</p>
+        </section>
+
+        <section id="faq" class="glass-card seo">
+            <h2>Frequently asked questions</h2>
+            <details><summary>What is an MT5 Expert Advisor?</summary><p>An Expert Advisor (EA) is a program that runs inside MetaTrader 5 and places trades automatically based on its programmed rules.</p></details>
+            <details><summary>What is the price of the Chottu Chart EA?</summary><p>1 month is ₹999, 6 months is ₹4,999 and 12 months is ₹9,999.</p></details>
+            <details><summary>Which pairs does the EA trade?</summary><p>The primary pairs are XAUUSD (Gold), BTCUSD and EURUSD.</p></details>
+            <details><summary>How do I get the EA after payment?</summary><p>Email your payment screenshot to chottuchart@gmail.com. The .ex5 file and setup video guide are delivered within 30 minutes.</p></details>
+            <details><summary>Is profit guaranteed?</summary><p>No. Forex and crypto trading carry a risk of loss, and past or expected win rates do not guarantee results.</p></details>
+        </section>
+
+        <!-- DETAILED IB PARTNER SECTION -->
+        <section id="ib" class="glass-card" style="margin-top: 70px;">
+            <h2 class="section-title">🤝 IB Partner Program</h2>
+            <p style="font-size: 16px; color: #cbd5e1; text-align: center; margin-bottom: 20px;">
+                Earn <b>10% commission</b> on every subscription you refer.
+            </p>
+
+            <div class="ib-grid">
+                <!-- IB Structure Details -->
+                <div class="ib-card">
+                    <h3 style="color: #f5c451; font-size: 20px; margin-bottom: 12px;">📈 Commission Breakdown</h3>
+                    <p style="font-size: 14px; color: #cbd5e1; line-height: 1.7;">
+                        When your referred trader subscribes and sends their payment proof, your commission is calculated automatically and sent directly to your account.
+                    </p>
+
+                    <table class="comm-table">
+                        <thead>
+                            <tr>
+                                <th>Plan Type</th>
+                                <th>Client Price</th>
+                                <th>Rate</th>
+                                <th>Your Share</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+<tr><td>1 Month</td><td>₹999</td><td>10%</td><td class="share">₹99.90</td></tr>
+<tr><td>6 Months</td><td>₹4,999</td><td>10%</td><td class="share">₹499.90</td></tr>
+<tr><td>12 Months</td><td>₹9,999</td><td>10%</td><td class="share">₹999.90</td></tr>
+</tbody>
+                    </table>
+                </div>
+
+                <!-- Live Earnings Calculator -->
+                <div class="ib-card">
+                    <h3 style="color: #10b981; font-size: 20px; margin-bottom: 12px;">🧮 Live Earnings Calculator</h3>
+                    
+                    <label style="font-size: 13px; color: #cbd5e1;">Select Expected Referrals / Month:</label>
+                    <input type="number" id="calc-ref" class="calc-input" value="5" min="1" max="100" oninput="calculateIbEarnings()">
+
+                    <label style="font-size: 13px; color: #cbd5e1;">Select Average Subscription Plan:</label>
+                    <select id="calc-plan" class="calc-input" onchange="calculateIbEarnings()">
+                        <option value="999">1 Month (₹999)</option>
+                        <option value="4999">6 Months (₹4,999)</option>
+                        <option value="9999" selected>12 Months (₹9,999)</option>
+                    </select>
+
+                    <div style="background: rgba(15, 23, 42, 0.9); padding: 18px; border-radius: 12px; border: 1px solid rgba(245, 196, 81, 0.2); text-align: center;">
+                        <div style="font-size: 13px; color: #94a3b8;">Estimated Monthly Partner Commission</div>
+                        <div id="calc-inr" class="calc-out">₹4,999.50</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px; text-align: center; font-size: 14px; color: #cbd5e1;">
+                To join as an official IB Partner, email us at <a href="mailto:chottuchart@gmail.com">chottuchart@gmail.com</a>.
+            </div>
+        </section>
+
+        <section id="contact" class="contact-compact">
+            <div>
+                <h3>Need support or order verification?</h3>
+                <p>Send payment proofs and IB partner requests by email.</p>
+            </div>
+            <a href="mailto:chottuchart@gmail.com" class="btn-primary">chottuchart@gmail.com</a>
+        </section>
+
+        <!-- FOOTER -->
+        </div>
+    </main>
+    <div class="content-container footer-wrap">
+        <footer>
+            <div style="font-size: 20px; font-weight: 800; color: #f5c451; margin-bottom: 4px;">CHOTTU CHART</div>
+            <div style="font-size: 13px; color: #cbd5e1;">Automated MetaTrader 5 (MT5) AI Expert Advisors | Gold • BTCUSD • EURUSD</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 15px;">© 2026 Chottu Chart. All Rights Reserved.<br>Trading involves risk of loss. Win rates are expectations, not guarantees.</div>
+        </footer>
+
+    </div>
+
+    <!--  to INR & IB Calculator Script -->
+    <script>
+        function calculateIbEarnings() {
+            const count = Math.max(0, parseInt(document.getElementById('calc-ref').value, 10) || 0);
+            const price = Number(document.getElementById('calc-plan').value);
+            document.getElementById('calc-inr').textContent =
+                '₹' + (count * price * 0.10).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function openCheckout(plan, price) {
+            document.getElementById('plan-selected-title').textContent =
+                'Checkout: ' + plan + ' plan, pay ₹' + price.toLocaleString('en-IN');
+            const box = document.getElementById('checkout-box');
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        calculateIbEarnings();
+    </script>
+</body>
+</html>
